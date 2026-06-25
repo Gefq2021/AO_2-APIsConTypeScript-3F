@@ -1,64 +1,20 @@
-import { useState, useEffect } from 'react';
-import {getCharacters} from './services/characterService';
-import './App.css'; 
-import type { Character } from './interface';
-import { Header } from './components/Header';
-import { SearchBar } from './components/SearchBar';
-import { CharacterGrid } from './components/CharacterGrid';
-import { Footer } from './components/Footer';
+// src/App.tsx
+import { Routes, Route } from 'react-router-dom';
+import { HomePage } from './pages/HomePage';
+import { ItemDetailPage } from './pages/ItemDetailPage';
+import { LoginPage } from './pages/LoginPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { FavoritesProvider } from './context/FavoritesContext';
 
-function App() {
-  const [characters, setCharacters] = useState<Character[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-
-  useEffect(() => {
-    const fetchCharacters = async () => {
-      try {
-        const data = await getCharacters();
-        setCharacters(data);
-      } catch (error) {
-        console.error("Error al obtener los personajes:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchCharacters();
-  }, []);
-
+export const App = () => {
   return (
-    <div className="app-container">
-
-      <Header />
-      
-      <div className="search-section">
-    <SearchBar onSearch={async (val) => {
-      setLoading(true);
-      try {
-        const data = await getCharacters(val); // Pasamos el nombre buscado
-        setCharacters(data);
-      } catch (error) {
-        console.error("No se encontraron personajes");
-        setCharacters([]); // Limpiamos si no hay resultados
-      } finally {
-        setLoading(false);
-      }
-    }} />
-  </div>
-
-      {loading ? (
-        <p style={{ textAlign: 'center', color: 'var(--portal-green)' }}>
-          Abriendo portal al multiverso...
-        </p>
-      ) : (
-        /* Grid de personajes */
-        <CharacterGrid characters={characters} />
-      )}
-
-      {/* Pie de página */}
-      <Footer />
-    </div>
+    <FavoritesProvider>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/item/:id" element={<ItemDetailPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </FavoritesProvider>
   );
-}
-
-export default App;
+};

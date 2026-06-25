@@ -27,9 +27,10 @@ body {
 }
 
 header {
+  max-width: 1046px;
   width: 100%;
   text-align: center;
-  padding: 20px;
+  padding: 20px 40px;
   border-bottom: 4px solid var(--portal-green);
   box-shadow: var(--neon-shadow);
   margin-bottom: 20px;
@@ -93,12 +94,14 @@ button:hover {
 
 /* Grilla de personajes */
 .character-grid {
+  width: 100%;
+  box-sizing: border-box;
   display: grid;
   justify-content: center;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 30px;
   width: 100%;
-  padding: 20px 0;
+  padding: 20px 40px;
 }
 
 .card {
@@ -134,7 +137,6 @@ footer {
   font-size: 0.9rem;
   opacity: 0.8;
 }
-
 
 @media (max-width: 768px) {
   .character-grid {
